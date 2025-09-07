@@ -46,7 +46,7 @@ public class WishlistService {
     public void removeFromWishlist(Long userId, Long petId) {
         List<Wishlist> list = wishlistRepository.findByUserId(userId);
         list.stream()
-                .filter(w -> w.getPet().getPetId().equals(petId))
+                .filter(w -> w.getPet().getId().equals(petId))
                 .findFirst()
                 .ifPresent(w -> wishlistRepository.delete(w));
     }

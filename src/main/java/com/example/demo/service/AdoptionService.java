@@ -25,7 +25,7 @@ public class AdoptionService {
 
     public AdoptionRequest applyForAdoption(AdoptionRequest request) {
         // Check pet exists
-        Pet pet = petRepository.findById(request.getPet().getPetId())
+        Pet pet = petRepository.findById(request.getPet().getId())
                 .orElseThrow(() -> new RuntimeException("Pet not found"));
 
         // Check applicant exists
@@ -59,7 +59,7 @@ public class AdoptionService {
         // if approved, mark pet as adopted
         if(status.equalsIgnoreCase("APPROVED")) {
             Pet pet = request.getPet();
-            pet.setStatus("ADOPTED");
+            pet.setHealthStatus("ADOPTED");
             petRepository.save(pet);
         }
 
